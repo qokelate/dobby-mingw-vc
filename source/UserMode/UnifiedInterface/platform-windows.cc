@@ -12,6 +12,12 @@ int GetProtectionFromMemoryPermission(MemoryPermission access) {
     return PAGE_EXECUTE_READWRITE;
   else if (kReadExecute == access)
     return PAGE_EXECUTE_READ;
+
+  if (kReadWrite == access)
+    return PAGE_READWRITE;
+  if (kRead == access)
+    return PAGE_READONLY;
+  return PAGE_NOACCESS;
 }
 
 int OSMemory::AllocPageSize() {
