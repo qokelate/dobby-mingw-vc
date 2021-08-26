@@ -6,6 +6,11 @@ mw=x64 /data1/code/SCEngine/script/tools/cross4mw.sh \
 ..
 
 
+mw=x86 /data1/code/SCEngine/script/tools/cross4mw.sh \
+-DMINGW32=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=i386 \
+-DDOBBY_GENERATE_SHARED=0 -DFullFloatingPointRegisterPack=1 \
+..
+
 
 cp -fv ./builtin-plugin/SymbolResolver/libsymbol_resolver.a \
 ./external/logging/liblogging.a \
