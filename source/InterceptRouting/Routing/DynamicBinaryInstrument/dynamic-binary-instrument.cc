@@ -7,14 +7,14 @@
 #include "InterceptRouting/Routing/DynamicBinaryInstrument/intercept_routing_handler.h"
 
 void DynamicBinaryInstrumentRouting::DispatchRouting() {
-  BuildDynamicBinaryInstrumentRouting();
+  auto entry = BuildDynamicBinaryInstrumentRouting();
 
   // generate relocated code which size == trampoline size
-  GenerateRelocatedCode(trampoline_buffer_->getSize());
+  entry->address = GenerateRelocatedCode(trampoline_buffer_->getSize());
 }
 
 // Add dbi_call handler before running the origin instructions
-void DynamicBinaryInstrumentRouting::BuildDynamicBinaryInstrumentRouting() {
+ClosureTrampolineEntry* DynamicBinaryInstrumentRouting::BuildDynamicBinaryInstrumentRouting() {
   // create closure trampoline jump to prologue_routing_dispath with the `entry_` data
   ClosureTrampolineEntry *closure_trampoline;
 
@@ -32,6 +32,7 @@ void DynamicBinaryInstrumentRouting::BuildDynamicBinaryInstrumentRouting() {
 
   // generate trampoline buffer, run before `GenerateRelocatedCode`
   GenerateTrampolineBuffer(entry_->target_address, GetTrampolineTarget());
+  return closure_trampoline;
 }
 
 #if 0

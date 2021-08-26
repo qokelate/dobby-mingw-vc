@@ -24,7 +24,7 @@ public:
   void *handler;
 
 private:
-  virtual void BuildDynamicBinaryInstrumentRouting();
+  virtual ClosureTrampolineEntry* BuildDynamicBinaryInstrumentRouting();
 
 private:
   void *prologue_dispatch_bridge;
