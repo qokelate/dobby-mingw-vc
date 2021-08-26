@@ -32,11 +32,13 @@ void *InterceptRouting::GenerateRelocatedCode(int tramp_size) {
   DLOG(0, "[insn relocate] origin %p - %d", origin->raw_instruction_start(), origin->raw_instruction_size());
   DLOG(0, "[insn relocate] relocated %p - %d", relocated->raw_instruction_start(), relocated->raw_instruction_size());
 
+  auto ptr = (void *)relocated->raw_instruction_start();
+
   // save original prologue
   memcpy((void *)entry_->origin_chunk_.chunk_buffer, (void *)origin_->raw_instruction_start(),
          origin_->raw_instruction_size());
   entry_->origin_chunk_.chunk.re_init_region_range(origin_);
-  return (void *)relocated->raw_instruction_start();
+  return ptr;
 }
 
 bool InterceptRouting::GenerateTrampolineBuffer(void *src, void *dst) {
