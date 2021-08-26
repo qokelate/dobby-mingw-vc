@@ -59,6 +59,8 @@ if(DOBBY_DEBUG)
   add_definitions(-DDOBBY_DEBUG)
   add_definitions(-DLOGGING_DEBUG)
   message(STATUS "[Dobby] Enable debug logging")
+  else()
+  add_compile_definitions(LOGGING_DISABLE=1)
 endif()
 
 # Enable full floating point register pack
