@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.5)
 project(Dobby)
 enable_language(ASM)
 
+add_compile_definitions(_WIN32_WINNT=0x601)
+
 include(cmake/Util.cmake)
 include(cmake/Globals.cmake)
 include(cmake/Macros.cmake)
