@@ -41,13 +41,21 @@ void *get_closure_bridge() {
   _ mov(Address(esp, 4 * 2), ecx);
   _ mov(Address(esp, 4 * 3), edx);
   _ mov(Address(esp, 4 * 4), ebp);
-  _ mov(Address(esp, 4 * 5), esp);
+//  _ mov(Address(esp, 4 * 5), esp);
   _ mov(Address(esp, 4 * 6), edi);
   _ mov(Address(esp, 4 * 7), esi);
 
+  //ESP需要修正（SUB后位置不对）
+  _ mov(eax, esp);
+  _ add(eax, Immediate(0x24, 32));
+  _ mov(Address(esp, 4 * 5), eax);
+
   // save flags register
-  __ EmitBuffer(pushfd, 1);
-  _ pop(eax);
+//  __ EmitBuffer(pushfd, 1);
+//  _ pop(eax);
+  //直接从栈中取出标志位
+  //MOV EAX,DWORD PTR SS:[ESP-4]
+  __ EmitBuffer((void *)"\x8B\x44\x24\xFC", 4);
   { // save to stack
     _ sub(esp, Immediate(2 * 4, 32));
     _ mov(Address(esp, 4), eax);
