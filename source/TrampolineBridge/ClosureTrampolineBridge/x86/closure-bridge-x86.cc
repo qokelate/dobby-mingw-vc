@@ -41,7 +41,13 @@ void *get_closure_bridge() {
   _ mov(Address(esp, 4 * 2), ecx);
   _ mov(Address(esp, 4 * 3), edx);
   _ mov(Address(esp, 4 * 4), ebp);
-  _ mov(Address(esp, 4 * 5), esp);
+
+  //修正ESP寄存器(前面共SUB了0x24,需要补回)
+  _ mov(eax, esp);
+  _ add(eax, Immediate(0x24,32));
+  _ mov(Address(esp, 4 * 5), eax);
+//  _ mov(Address(esp, 4 * 5), esp);
+
   _ mov(Address(esp, 4 * 6), edi);
   _ mov(Address(esp, 4 * 7), esi);
 
