@@ -108,7 +108,7 @@ void *get_closure_bridge() {
   _ pop(edx);
   _ pop(ebp);
   //  _ add(esp, Immediate(4, 32)); // => pop rsp
-  __ EmitBuffer(popfd, 1);
+  __ EmitBuffer(popfd, 1); //此处重新POP是为了平衡栈，防止原来的add操作影响标志位
   _ pop(edi);
   _ pop(esi);
 
