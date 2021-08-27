@@ -41,7 +41,7 @@ void *get_closure_bridge() {
   _ mov(Address(esp, 4 * 2), ecx);
   _ mov(Address(esp, 4 * 3), edx);
   _ mov(Address(esp, 4 * 4), ebp);
-//  _ mov(Address(esp, 4 * 5), esp);
+  //  _ mov(Address(esp, 4 * 5), esp);
   _ mov(Address(esp, 4 * 6), edi);
   _ mov(Address(esp, 4 * 7), esi);
 
@@ -51,8 +51,8 @@ void *get_closure_bridge() {
   _ mov(Address(esp, 4 * 5), eax);
 
   // save flags register
-//  __ EmitBuffer(pushfd, 1);
-//  _ pop(eax);
+  //  __ EmitBuffer(pushfd, 1);
+  //  _ pop(eax);
   //直接从栈中取出标志位
   //MOV EAX,DWORD PTR SS:[ESP-4]
   __ EmitBuffer((void *)"\x8B\x44\x24\xFC", 4);
@@ -92,6 +92,13 @@ void *get_closure_bridge() {
 
   _ add(esp, Immediate(4, 32));
   // restore flags register
+//  __ EmitBuffer(popfd, 1);
+
+  //修正popfd(备份一个，后面再POP)
+  _ mov(ebx, esp);
+  _ mov(eax, Address(esp, 0));
+  //  _ add(ebx, Immediate(0x18, 32));
+  _ mov(Address(ebx, 0x18), eax);
   __ EmitBuffer(popfd, 1);
 
   // general register
@@ -100,7 +107,8 @@ void *get_closure_bridge() {
   _ pop(ecx);
   _ pop(edx);
   _ pop(ebp);
-  _ add(esp, Immediate(4, 32)); // => pop rsp
+  //  _ add(esp, Immediate(4, 32)); // => pop rsp
+  __ EmitBuffer(popfd, 1);
   _ pop(edi);
   _ pop(esi);
 
