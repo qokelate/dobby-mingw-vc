@@ -1,5 +1,8 @@
 
 
+https://github.com/jmpews/Dobby.git
+
+
 mw=x64 /data1/code/SCEngine/script/tools/cross4mw.sh \
 -DMINGW64=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=amd64 \
 -DDOBBY_GENERATE_SHARED=0 -DFullFloatingPointRegisterPack=1 \
@@ -10,6 +13,9 @@ mw=x86 /data1/code/SCEngine/script/tools/cross4mw.sh \
 -DMINGW32=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=i386 \
 -DDOBBY_GENERATE_SHARED=0 -DFullFloatingPointRegisterPack=1 \
 ..
+
+-DMINGW32=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=i386 -DDOBBY_GENERATE_SHARED=0 -DFullFloatingPointRegisterPack=1
+-DMINGW64=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=amd64 -DDOBBY_GENERATE_SHARED=0 -DFullFloatingPointRegisterPack=1
 
 
 cp -fv ./builtin-plugin/SymbolResolver/libsymbol_resolver.a \
