@@ -1,4 +1,4 @@
-#include "platform_macro.h"
+﻿#include "platform_macro.h"
 #if defined(TARGET_ARCH_X64)
 
 #include "dobby_internal.h"
@@ -71,6 +71,29 @@ void *get_closure_bridge() {
   // @rsi: RegisterContext stack address
   _ mov(rdi, rsp);
   _ mov(rsi, Address(rsp, 8 + 8 + 16 * 8 + 2 * 8));
+
+
+  //在intercept_routing_common_bridge_handler()调用前需要修复参数
+  {
+//      closure_trampoline->carry_data => this.entry_;
+//      entry_->relocated_origin_instructions = (void *)relocated->raw_instruction_start();
+//      closure_trampoline = [RSP+0xA0]
+
+    //取出跳板结构entry(函数参数2)
+    //MOV RDX,QWORD PTR SS:[RSP+A0]
+    __ EmitBuffer((void *)"\x48\x8B\x94\x24\xA0\x00\x00\x00", 8);
+
+    //修正跳板(没明白代码逻辑，临时修复)
+    //MOV RAX,QWORD PTR DS:[RDX]
+    //MOV QWORD PTR SS:[RSP+A0],RAX
+    __ EmitBuffer((void *)"\x48\x8B\x02", 3);
+    __ EmitBuffer((void *)"\x48\x89\x84\x24\xA0\x00\x00\x00", 8);
+
+    //取出上下文(函数参数1)
+    //MOV RCX,RSP
+    __ EmitBuffer((void *)"\x48\x89\xE1", 3);
+  }
+
 
   // [!!!] As we can't detect the sp is aligned or not, check if need stack align
   {
