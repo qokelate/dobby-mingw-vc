@@ -1,3 +1,4 @@
+
 .DS_Store
 .idea/
 *-build*/
@@ -78,3 +79,9 @@ xcuserdata/
 /prefab/**/*.a
 /prefab/**/*.h
 /AndroidManifest.xml
+
+
+
+
+!/external/capstone/
+
