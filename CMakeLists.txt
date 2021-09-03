@@ -453,5 +453,6 @@ target_link_libraries(demo1 PRIVATE
         "-lstdc++"
         "-Wl,--disable-dynamicbase"
         dobby
-        "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/x86/lib/libcapstone.a"
+#        "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/x86/lib/libcapstone.a"
+        "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/x64/lib/libcapstone.a"
         )

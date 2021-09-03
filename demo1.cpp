@@ -14,8 +14,18 @@ DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *inf
 //    return;
 
 #if defined(__x86_64__) || defined(_WIN64)
-    ctx->general.regs.rdx = (uint64_t) "new text";
-    ctx->general.regs.r8 = (uint64_t) "new title";
+//    ctx->general.regs.rdx = (uint64_t) "new text";
+//    ctx->general.regs.r8 = (uint64_t) "new title";
+
+    printf("flags %llx\n", ctx->flags);
+    printf("eax %llx\n", ctx->general.regs.rax);
+    printf("ebx %llx\n", ctx->general.regs.rbx);
+    printf("ecx %llx\n", ctx->general.regs.rcx);
+    printf("edx %llx\n", ctx->general.regs.rdx);
+    printf("ebp %llx\n", ctx->general.regs.rbp);
+    printf("esp %llx\n", ctx->general.regs.rsp);
+    printf("esi %llx\n", ctx->general.regs.rsi);
+    printf("edi %llx\n", ctx->general.regs.rdi);
 #else
     //    ctx->general.regs.edx = (uint64_t)"NICE";
     auto esp1 = (void **)ctx->esp;
@@ -58,9 +68,9 @@ int main(int argc, char **argv)
 //    auto time2 = (uint64_t(*)(void *))(void*)0x7663048B;//(void *)GetProcAddress(GetModuleHandleW(L"kernelbase.dll"), "time");
 //    auto time2 = (uint64_t(*)(void *))(void *)GetProcAddress(GetModuleHandleW(L"kernelbase.dll"), "time");
 
-//    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
+    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
 //    DobbyInstrument((void *)((byte *)MessageBoxA + 0x10), dib); //add hook，测试覆盖CALL
-    DobbyInstrument((void *)((byte *)MessageBoxTimeoutA + 0x17), dib); //add hook，测试覆盖JE
+//    DobbyInstrument((void *)((byte *)MessageBoxTimeoutA + 0x17), dib); //add hook，测试覆盖JE
 //    MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
 //    DobbyInstrument((void *)((byte *)time1), dib); //add hook，测试覆盖JMP
     MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
