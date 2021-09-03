@@ -30,8 +30,8 @@ DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *inf
 //    esp2[1] = (void *)"new title";
 
     // MessageBoxTimeoutA() + 0x16
-    esp2[0x20/4] = (void *)"new text";
-    esp2[0x24/4] = (void *)"new title";
+    esp2[0x1c/4] = (void *)"new text";
+    esp2[0x20/4] = (void *)"new title";
 
     printf("flags %x\n", ctx->flags);
     printf("eax %x\n", ctx->general.regs.eax);
@@ -59,8 +59,8 @@ int main(int argc, char **argv)
 //    auto time2 = (uint64_t(*)(void *))(void *)GetProcAddress(GetModuleHandleW(L"kernelbase.dll"), "time");
 
 //    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
-//    DobbyInstrument((void *)((byte *)MessageBoxA + 0x12), dib); //add hook，测试覆盖CALL
-    DobbyInstrument((void *)((byte *)MessageBoxTimeoutA + 0x16), dib); //add hook，测试覆盖JE
+//    DobbyInstrument((void *)((byte *)MessageBoxA + 0x10), dib); //add hook，测试覆盖CALL
+    DobbyInstrument((void *)((byte *)MessageBoxTimeoutA + 0x17), dib); //add hook，测试覆盖JE
 //    MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
 //    DobbyInstrument((void *)((byte *)time1), dib); //add hook，测试覆盖JMP
     MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);

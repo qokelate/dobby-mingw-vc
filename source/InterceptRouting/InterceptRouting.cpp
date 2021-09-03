@@ -9,7 +9,7 @@ void InterceptRouting::Prepare() {
 }
 
 // Generate relocated code
-void *InterceptRouting::GenerateRelocatedCode(int tramp_size) {
+bool InterceptRouting::GenerateRelocatedCode(int tramp_size) {
   // generate original code
   AssemblyCodeChunk *origin = NULL;
   origin = AssemblyCodeBuilder::FinalizeFromAddress((addr_t)entry_->target_address, tramp_size);
@@ -25,20 +25,18 @@ void *InterceptRouting::GenerateRelocatedCode(int tramp_size) {
 
   GenRelocateCodeAndBranch(relocate_buffer, origin, relocated);
   if (relocated->raw_instruction_start() == 0)
-    return NULL;
+    return false;
 
   // set the relocated instruction address
   entry_->relocated_origin_instructions = (void *)relocated->raw_instruction_start();
   DLOG(0, "[insn relocate] origin %p - %d", origin->raw_instruction_start(), origin->raw_instruction_size());
   DLOG(0, "[insn relocate] relocated %p - %d", relocated->raw_instruction_start(), relocated->raw_instruction_size());
 
-  auto ptr = (void *)relocated->raw_instruction_start();
-
   // save original prologue
   memcpy((void *)entry_->origin_chunk_.chunk_buffer, (void *)origin_->raw_instruction_start(),
          origin_->raw_instruction_size());
   entry_->origin_chunk_.chunk.re_init_region_range(origin_);
-  return ptr;
+  return true;
 }
 
 bool InterceptRouting::GenerateTrampolineBuffer(void *src, void *dst) {

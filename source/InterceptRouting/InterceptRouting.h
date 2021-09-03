@@ -43,7 +43,7 @@ public:
   }
 
 protected:
-  void *GenerateRelocatedCode(int tramp_size);
+  bool GenerateRelocatedCode(int tramp_size);
 
   bool GenerateTrampolineBuffer(void *src, void *dst);
 

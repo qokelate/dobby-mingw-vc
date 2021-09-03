@@ -22,7 +22,7 @@ if ( 0 )
 endif ()
 
 # ===== Handle Option =====
-option(DOBBY_GENERATE_SHARED "Build shared library" ON)
+option(DOBBY_GENERATE_SHARED "Build shared library" OFF)
 
 option(DOBBY_DEBUG "Enable debug logging" OFF)
 
@@ -30,7 +30,7 @@ option(NearBranch "Enable Near Branch Trampoline" ON)
 
 option(DynamicBinaryInstrument "Enable Dynamic Binary Instrument" ON)
 
-option(FullFloatingPointRegisterPack "Save and pack all floating-point registers" OFF)
+option(FullFloatingPointRegisterPack "Save and pack all floating-point registers" ON)
 
 option(EnableObfuscation "Enable llvm obfuscation" OFF)
 

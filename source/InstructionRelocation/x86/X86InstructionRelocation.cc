@@ -12,6 +12,7 @@
 #include "core/arch/x86/registers-x86.h"
 #include "core/modules/assembler/assembler-ia32.h"
 #include "core/modules/codegen/codegen-ia32.h"
+#include "../external/capstone/capstone-ext.h"
 
 using namespace zz::x86;
 
@@ -32,50 +33,68 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
 
   int predefined_relocate_size = origin->raw_instruction_size();
 
-  while ((buffer_cursor < ((addr_t)buffer + predefined_relocate_size))) {
-    int last_relo_offset = turbo_assembler_.GetCodeBuffer()->getSize();
+    while ((buffer_cursor < ((addr_t)buffer + predefined_relocate_size)))
+    {
+//        int last_relo_offset = turbo_assembler_.GetCodeBuffer()->getSize();
 
-    x86_insn_decode_t insn = {0};
-    memset(&insn, 0, sizeof(insn));
-    // decode x86 insn
-    x86_insn_decode(&insn, (uint8_t *)buffer_cursor, &conf);
+        x86_insn_decode_t insn = {0};
+        memset(&insn, 0, sizeof(insn));
 
-    if (insn.primary_opcode >= 0x70 && insn.primary_opcode <= 0x7F) { // jc rel8
-      DLOG(0, "[x86 relo] jc rel8, %p", buffer_cursor);
+        // decode x86 insn
+        x86_insn_decode(&insn, (uint8_t *)buffer_cursor, &conf);
+        insn.length = cs_insn_len((void *)buffer_cursor, 6, 1);
 
-      int8_t orig_offset = insn.immediate;
-      int new_offset = (int)(curr_orig_ip + orig_offset - curr_relo_ip);
-      uint8_t opcode = 0x80 | (insn.primary_opcode & 0x0f);
+        if (insn.primary_opcode >= 0x70 && insn.primary_opcode <= 0x7F)
+        { // jc rel8
+            DLOG(0, "[x86 relo] jc rel8, %p", buffer_cursor);
 
-      __ Emit8(0x0F);
-      __ Emit8(opcode);
-      __ Emit32(new_offset);
-    } else if (insn.primary_opcode == 0xEB) { // jmp rel8
-      DLOG(0, "[x86 relo] jmp rel8, %p", buffer_cursor);
+            int8_t orig_offset = *(int8_t *)(buffer_cursor+1);//insn.immediate;
+            int new_offset = (int)(curr_orig_ip + orig_offset - curr_relo_ip - 4);
+            uint8_t opcode = 0x80 | (insn.primary_opcode & 0x0f);
 
-      int8_t orig_offset = insn.immediate;
-      int8_t new_offset = (int8_t)(curr_orig_ip + orig_offset - curr_relo_ip);
+            __ Emit8(0x0F);
+            __ Emit8(opcode);
+            __ Emit32(new_offset);
+        }
+        else if (insn.primary_opcode == 0xEB)
+        { // jmp rel8
+            DLOG(0, "[x86 relo] jmp rel8, %p", buffer_cursor);
 
-      __ Emit8(0xE9);
-      __ Emit32(new_offset);
-    } else if (insn.primary_opcode == 0xE8 || insn.primary_opcode == 0xE9) { // call or jmp rel32
-      DLOG(0, "[x86 relo] jmp or call rel32, %p", buffer_cursor);
+            int8_t orig_offset = *(int8_t *)(buffer_cursor+1);//insn.immediate;
+            dword new_offset = (dword)(curr_orig_ip - curr_relo_ip - orig_offset + 3);
+//            int8_t new_offset = (int8_t)(curr_orig_ip + orig_offset - curr_relo_ip - 4);
 
-      dword orig_offset = insn.immediate;
-      dword offset = (dword)(curr_orig_ip + orig_offset - curr_relo_ip);
+            __ Emit8(0xE9);
+            __ Emit32(new_offset);
+        }
+        else if (insn.primary_opcode == 0xE8 || insn.primary_opcode == 0xE9)
+        { // call or jmp rel32
+            DLOG(0, "[x86 relo] jmp or call rel32, %p", buffer_cursor);
 
-      __ EmitBuffer((void *)buffer_cursor, insn.immediate_offset);
-      __ Emit32(offset);
-    } else if (insn.primary_opcode >= 0xE0 && insn.primary_opcode <= 0xE2) { // LOOPNZ/LOOPZ/LOOP/JECXZ
-      // LOOP/LOOPcc
-      UNIMPLEMENTED();
-    } else if (insn.primary_opcode == 0xE3) {
-      // JCXZ JCEXZ JCRXZ
-      UNIMPLEMENTED();
-    } else {
-      // Emit the origin instrution
-      __ EmitBuffer((void *)buffer_cursor, insn.length);
-    }
+            dword orig_offset = *(dword *)(buffer_cursor+1);//insn.immediate;
+            dword offset = (dword)(curr_orig_ip + orig_offset - curr_relo_ip);
+
+//            insn.length = 5;
+            __ EmitBuffer((void *)buffer_cursor, 1);
+            __ Emit32(offset);
+        }
+        else if (insn.primary_opcode >= 0xE0 && insn.primary_opcode <= 0xE2)
+        { // LOOPNZ/LOOPZ/LOOP/JECXZ
+            // LOOP/LOOPcc
+            UNIMPLEMENTED();
+        }
+        else if (insn.primary_opcode == 0xE3)
+        {
+            // JCXZ JCEXZ JCRXZ
+            UNIMPLEMENTED();
+        }
+        else
+        {
+//            insn.length = cs_insn_len((void *)buffer_cursor, 6, 1);
+
+            // Emit the origin instrution
+            __ EmitBuffer((void *)buffer_cursor, insn.length);
+        }
 
     // go next
     curr_orig_ip += insn.length;
