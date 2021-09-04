@@ -46,7 +46,8 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
         insn.length = cs_insn_len((void *)buffer_cursor, 10, 1);
 
         if (insn.primary_opcode >= 0x70 && insn.primary_opcode <= 0x7F)
-        { // jc rel8
+        {
+            // jc rel8
             DLOG(0, "[x86 relo] jc rel8, %p", buffer_cursor);
 
             int8_t orig_offset = insn.immediate;
@@ -58,7 +59,8 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
             __ Emit32(new_offset);
         }
         else if (insn.primary_opcode == 0xEB)
-        { // jmp rel8
+        {
+            // jmp rel8
             DLOG(0, "[x86 relo] jmp rel8, %p", buffer_cursor);
 
             int8_t orig_offset = insn.immediate;
@@ -68,7 +70,8 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
             __ Emit32(new_offset);
         }
         else if ((insn.flags & X86_INSN_DECODE_FLAG_IP_RELATIVE) && (insn.operands[1].mem.base == RIP))
-        { // RIP
+        {
+            // RIP
             DLOG(0, "[x86 relo] rip, %p", buffer_cursor);
 
             // dword orig_disp = *(dword *)(buffer_cursor + insn.operands[1].mem.disp);
@@ -83,7 +86,8 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
             }
         }
         else if (insn.primary_opcode == 0xE8 || insn.primary_opcode == 0xE9)
-        { // call or jmp rel32
+        {
+            // call or jmp rel32
             DLOG(0, "[x86 relo] jmp or call rel32, %p", buffer_cursor);
 
             dword orig_offset = insn.immediate;
@@ -93,7 +97,8 @@ static int GenRelocateCodeFixed(void *buffer, AssemblyCodeChunk *origin, Assembl
             __ Emit32(offset);
         }
         else if (insn.primary_opcode >= 0xE0 && insn.primary_opcode <= 0xE2)
-        { // LOOPNZ/LOOPZ/LOOP/JECXZ
+        {
+            // LOOPNZ/LOOPZ/LOOP/JECXZ
             // LOOP/LOOPcc
             UNIMPLEMENTED();
         }

@@ -14,8 +14,8 @@ DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *inf
 //    return;
 
 #if defined(__x86_64__) || defined(_WIN64)
-//    ctx->general.regs.rdx = (uint64_t) "new text";
-//    ctx->general.regs.r8 = (uint64_t) "new title";
+    ctx->general.regs.rdx = (uint64_t) "new text";
+    ctx->general.regs.r8 = (uint64_t) "new title";
 
     printf("flags %llx\n", ctx->flags);
     printf("rax %llx\n", ctx->general.regs.rax);
