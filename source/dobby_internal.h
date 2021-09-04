@@ -26,32 +26,36 @@
 #include <stddef.h>
 #include <stdarg.h>
 
-typedef struct _AssemblyCodeChunkBuffer {
-  AssemblyCodeChunk chunk;
-  uint8_t chunk_buffer[64];
+typedef struct _AssemblyCodeChunkBuffer
+{
+    AssemblyCodeChunk chunk;
+    uint8_t chunk_buffer[64];
 } AssemblyCodeChunkBuffer;
 
 typedef enum { kFunctionWrapper, kFunctionInlineHook, kDynamicBinaryInstrument } HookEntryType;
 
-typedef struct {
-  int id;
-  int type;
+typedef struct
+{
+    ssize_t id;
+    ssize_t type;
 
-  union {
-    void *target_address;
-    void *function_address;
-    void *instruction_address;
-  };
+    union
+    {
+        void *target_address;
+        void *function_address;
+        void *instruction_address;
+    };
 
-  void *route;
+    void *route;
 
-  // fixed-instructions which we relocated(patched)
-  union {
-    void *relocated_origin_instructions;
-    void *relocated_origin_function;
-  };
+    // fixed-instructions which we relocated(patched)
+    union
+    {
+        void *relocated_origin_instructions;
+        void *relocated_origin_function;
+    };
 
-  AssemblyCodeChunkBuffer origin_chunk_;
+    AssemblyCodeChunkBuffer origin_chunk_;
 } HookEntry;
 
 #endif

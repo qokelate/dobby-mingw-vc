@@ -18,14 +18,22 @@ DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *inf
 //    ctx->general.regs.r8 = (uint64_t) "new title";
 
     printf("flags %llx\n", ctx->flags);
-    printf("eax %llx\n", ctx->general.regs.rax);
-    printf("ebx %llx\n", ctx->general.regs.rbx);
-    printf("ecx %llx\n", ctx->general.regs.rcx);
-    printf("edx %llx\n", ctx->general.regs.rdx);
-    printf("ebp %llx\n", ctx->general.regs.rbp);
-    printf("esp %llx\n", ctx->general.regs.rsp);
-    printf("esi %llx\n", ctx->general.regs.rsi);
-    printf("edi %llx\n", ctx->general.regs.rdi);
+    printf("rax %llx\n", ctx->general.regs.rax);
+    printf("rbx %llx\n", ctx->general.regs.rbx);
+    printf("rcx %llx\n", ctx->general.regs.rcx);
+    printf("rdx %llx\n", ctx->general.regs.rdx);
+    printf("rbp %llx\n", ctx->general.regs.rbp);
+    printf("rsp %llx\n", ctx->general.regs.rsp);
+    printf("rsi %llx\n", ctx->general.regs.rsi);
+    printf("rdi %llx\n", ctx->general.regs.rdi);
+    printf("r8 %llx\n", ctx->general.regs.r8);
+    printf("r9 %llx\n", ctx->general.regs.r9);
+    printf("r10 %llx\n", ctx->general.regs.r10);
+    printf("r11 %llx\n", ctx->general.regs.r11);
+    printf("r12 %llx\n", ctx->general.regs.r12);
+    printf("r13 %llx\n", ctx->general.regs.r13);
+    printf("r14 %llx\n", ctx->general.regs.r14);
+    printf("r15 %llx\n", ctx->general.regs.r15);
 #else
     //    ctx->general.regs.edx = (uint64_t)"NICE";
     auto esp1 = (void **)ctx->esp;

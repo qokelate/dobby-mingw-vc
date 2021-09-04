@@ -20,7 +20,7 @@ extern "C" {
 
 typedef struct _ClosureTrampolineEntry {
   void *address;
-  int size;
+  ssize_t size;
   void *carry_handler;
   void *carry_data;
 } ClosureTrampolineEntry;
