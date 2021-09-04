@@ -10,12 +10,24 @@
 
 DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *info)
 {
-    MessageBoxW(NULL, L"hook success", L"NICE", 0);
+//    MessageBoxW(NULL, L"hook success", L"NICE", 0);
 //    return;
 
 #if defined(__x86_64__) || defined(_WIN64)
-    ctx->general.regs.rdx = (uint64_t) "new text";
-    ctx->general.regs.r8 = (uint64_t) "new title";
+    if (MessageBoxA == info->target_address)
+    {
+        ctx->general.regs.rdx = (uint64_t)"new text";
+        ctx->general.regs.r8 = (uint64_t)"new title";
+    }
+
+    if (MessageBoxW == info->target_address)
+    {
+        ctx->general.regs.rdx = (uint64_t)L"new text";
+        ctx->general.regs.r8 = (uint64_t)L"new title";
+    }
+
+    printf("dib.info %llx\n", info);
+    printf("info->target_address %llx\n", info->target_address);
 
     printf("flags %llx\n", ctx->flags);
     printf("rax %llx\n", ctx->general.regs.rax);
@@ -65,6 +77,32 @@ DECLSPEC_NOINLINE static void dib(RegisterContext *ctx, const HookEntryInfo *inf
     //  BreakPointHere;
 }
 
+static void get_os_version()
+{
+    OSVERSIONINFOEXA info = {0};
+    info.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXA);
+    GetVersionExA((LPOSVERSIONINFO)&info);//info requires typecasting
+
+    printf("Windows version: %u.%u\n", info.dwMajorVersion, info.dwMinorVersion);
+}
+
+#if defined(__x86_64__) || defined(_WIN64)
+
+int main(int argc, char **argv)
+{
+    get_os_version();
+    setlocale(LC_ALL, "chs");
+
+    //x64不能HOOK跳转指令处（JXX，CALL），会有锅
+    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
+    DobbyInstrument((void *)MessageBoxW, dib); //add hook，普通测试
+    MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
+    MessageBoxA(NULL, "hook me", "MessageBoxA", 0); //test hook
+    MessageBoxW(NULL, L"HOOK END", L"MessageBoxW", 0);
+    return 0;
+}
+
+#else
 int main(int argc, char **argv)
 {
     setlocale(LC_ALL, "chs");
@@ -76,7 +114,8 @@ int main(int argc, char **argv)
 //    auto time2 = (uint64_t(*)(void *))(void*)0x7663048B;//(void *)GetProcAddress(GetModuleHandleW(L"kernelbase.dll"), "time");
 //    auto time2 = (uint64_t(*)(void *))(void *)GetProcAddress(GetModuleHandleW(L"kernelbase.dll"), "time");
 
-    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
+//    DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
+    DobbyInstrument((void *)((byte *)MessageBoxA + 0x49), dib); //add hook，测试覆盖CALL
 //    DobbyInstrument((void *)((byte *)MessageBoxA + 0x10), dib); //add hook，测试覆盖CALL
 //    DobbyInstrument((void *)((byte *)MessageBoxTimeoutA + 0x17), dib); //add hook，测试覆盖JE
 //    MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
@@ -87,3 +126,6 @@ int main(int argc, char **argv)
     MessageBoxW(NULL, L"HOOK END", L"MessageBoxW", 0);
     return 0;
 }
+#endif
+
+
