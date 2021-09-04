@@ -5,33 +5,36 @@
 
 #include "include/list_structure.h"
 
-typedef struct {
-  struct list_head list_node;
-  HookEntry *entry;
+typedef struct
+{
+    struct list_head list_node;
+    HookEntry *entry;
 } HookEntryNode;
 
-class Interceptor {
+class Interceptor
+{
 public:
-  static Interceptor *SharedInstance();
+    static Interceptor *SharedInstance();
 
-  HookEntry *FindHookEntry(void *address);
+    HookEntry *FindHookEntry(void *address);
 
-  void AddHookEntry(HookEntry *entry);
+    void AddHookEntry(HookEntry *entry);
 
-  void RemoveHookEntry(void *address);
+    void RemoveHookEntry(void *address);
 
-  int GetHookEntryCount();
-
-private:
-  Interceptor() {
-  }
-
-  HookEntryNode *find_hook_entry_node(void *address);
+    int GetHookEntryCount();
 
 private:
-  struct list_head hook_entry_list_;
+    Interceptor()
+    {
+    }
 
-  static Interceptor *priv_interceptor_;
+    HookEntryNode *find_hook_entry_node(void *address);
+
+private:
+    struct list_head hook_entry_list_;
+
+    static Interceptor *priv_interceptor_;
 };
 
 #endif

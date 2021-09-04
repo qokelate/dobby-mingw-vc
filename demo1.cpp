@@ -103,7 +103,9 @@ int main(int argc, char **argv)
     get_os_version();
     setlocale(LC_ALL, "chs");
 
-    //x64不能HOOK跳转指令处（JXX，CALL），会有锅
+    auto p1 = VirtualAlloc((void *)MessageBoxA, 64, MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+
+    //x64不能HOOK跳转指令处（JXX，CALL），有锅待修
     DobbyInstrument((void *)MessageBoxA, dib); //add hook，普通测试
     DobbyInstrument((void *)MessageBoxW, dib); //add hook，普通测试
     MessageBoxW(NULL, L"HOOK START", L"MessageBoxW", 0);
