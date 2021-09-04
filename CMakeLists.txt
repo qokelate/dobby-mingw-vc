@@ -449,13 +449,15 @@ add_executable(demo1 demo1.cpp)
 if ( MSVC )
     set(msvc.lib.Debug "MTd")
     set(msvc.lib.Release "MT")
+    set(capstone.X86 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/msvc32/msvc-${ARCH1}-${msvc.lib.${CMAKE_BUILD_TYPE}}/capstone.lib")
+    set(capstone.X64 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/msvc64/msvc-${ARCH1}-${msvc.lib.${CMAKE_BUILD_TYPE}}/capstone.lib")
 
     target_link_options(demo1 PRIVATE
             /DYNAMICBASE:NO /FIXED
             )
     target_link_libraries(demo1 PRIVATE
             dobby
-            "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/msvc64/msvc-${core_arch}-${msvc.lib.${CMAKE_BUILD_TYPE}}/capstone.lib"
+            "${capstone.${ARCH1}}"
             )
     set_property(TARGET dobby PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     set_property(TARGET demo1 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
