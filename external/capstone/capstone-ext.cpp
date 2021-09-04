@@ -2,7 +2,7 @@
 // Created by admin1 on 2021/9/1.
 //
 
-#include "../../external/capstone/libcapstone/x86/include/capstone/capstone.h"
+#include "../../external/capstone/libcapstone/mingw64/include/capstone/capstone.h"
 #include "capstone-ext.h"
 
 #undef  printf

@@ -446,13 +446,27 @@ endif ()
 add_subdirectory(example)
 
 add_executable(demo1 demo1.cpp)
-target_link_libraries(demo1 PRIVATE
-        "-static-libgcc"
-        "-static-libstdc++"
-        "-Wl,-Bstatic"
-        "-lstdc++"
-        "-Wl,--disable-dynamicbase"
-        dobby
-#        "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/x86/lib/libcapstone.a"
-        "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/x64/lib/libcapstone.a"
-        )
+if ( MSVC )
+    set(msvc.lib.Debug "MTd")
+    set(msvc.lib.Release "MT")
+
+    target_link_options(demo1 PRIVATE
+            /DYNAMICBASE:NO /FIXED
+            )
+    target_link_libraries(demo1 PRIVATE
+            dobby
+            "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/msvc64/msvc-${core_arch}-${msvc.lib.${CMAKE_BUILD_TYPE}}/capstone.lib"
+            )
+    set_property(TARGET dobby PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    set_property(TARGET demo1 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+else()
+    target_link_libraries(demo1 PRIVATE
+            "-static-libgcc"
+            "-static-libstdc++"
+            "-Wl,-Bstatic"
+            "-lstdc++"
+            "-Wl,--disable-dynamicbase"
+            dobby
+            "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/${core_arch}/lib/libcapstone.a"
+            )
+endif ()
