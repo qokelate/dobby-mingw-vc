@@ -35,7 +35,7 @@ int cs_insn_len(void *code, size_t codelen, size_t insn_count)
     {
         for (size_t j = 0; j < count; j++)
         {
-            printf("capstone-cs_disasm(): 0x%llx: %s %s\n", insn[j].address, insn[j].mnemonic, insn[j].op_str);
+            printf("[*] [capstone] cs_disasm(): 0x%llx: %s %s\n", insn[j].address, insn[j].mnemonic, insn[j].op_str);
             len += insn[j].size;
         }
 

@@ -17,7 +17,7 @@ void DynamicBinaryInstrumentRouting::DispatchRouting()
 // Add dbi_call handler before running the origin instructions
 void DynamicBinaryInstrumentRouting::BuildDynamicBinaryInstrumentRouting()
 {
-    DLOG(0, "CALL %s()\n", __FUNCTION__);
+    DLOG(0, "CALL %s()", __FUNCTION__);
 
     // create closure trampoline jump to prologue_routing_dispath with the `entry_` data
     ClosureTrampolineEntry *closure_trampoline;

@@ -456,19 +456,22 @@ if ( MSVC )
             /DYNAMICBASE:NO /FIXED
             )
     target_link_libraries(demo1 PRIVATE
-            dobby
+            "dobby"
             "${capstone.${ARCH1}}"
             )
     set_property(TARGET dobby PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     set_property(TARGET demo1 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 else()
+    set(capstone.X86 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/mingw32/lib/libcapstone.a")
+    set(capstone.X64 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/mingw64/lib/libcapstone.a")
+
     target_link_libraries(demo1 PRIVATE
             "-static-libgcc"
             "-static-libstdc++"
             "-Wl,-Bstatic"
             "-lstdc++"
             "-Wl,--disable-dynamicbase"
-            dobby
-            "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/${core_arch}/lib/libcapstone.a"
+            "dobby"
+            "${capstone.${ARCH1}}"
             )
 endif ()

@@ -12,7 +12,7 @@ void InterceptRouting::Prepare()
 // Generate relocated code
 bool InterceptRouting::GenerateRelocatedCode(int tramp_size)
 {
-    DLOG(0, "CALL %s()\n", __FUNCTION__);
+    DLOG(0, "CALL %s()", __FUNCTION__);
 
     // generate original code
     AssemblyCodeChunk *origin = NULL;
