@@ -14,16 +14,16 @@
 
 int cs_insn_len(void *code, size_t codelen, size_t insn_count)
 {
-    static csh handle = NULL;
+    static csh handle = 0;
 
     cs_mode mode = CS_MODE_32;
 #if defined(__x86_64__) || defined(_WIN64)
     mode = CS_MODE_64;
 #endif
 
-    if (NULL == handle && cs_open(CS_ARCH_X86, mode, &handle))
+    if (0 == handle && cs_open(CS_ARCH_X86, mode, &handle))
     {
-        handle = NULL;
+        handle = 0;
         printf("ERROR: Failed to initialize engine!\n");
         return -1;
     }
