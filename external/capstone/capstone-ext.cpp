@@ -30,6 +30,7 @@ int cs_insn_len(void *code, size_t codelen, size_t insn_count)
 
     int len = 0;
     cs_insn *insn = NULL;
+    printf("cs_disasm(): %p, %zu\n", code, codelen);
     auto count = cs_disasm(handle, (unsigned char *)code, codelen, (uint64_t)code, insn_count, &insn);
     if (count)
     {

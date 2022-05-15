@@ -465,6 +465,7 @@ else()
     set(capstone.X86 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/mingw32/lib/libcapstone.a")
     set(capstone.X64 "${CMAKE_CURRENT_LIST_DIR}/external/capstone/libcapstone/mingw64/lib/libcapstone.a")
 
+    message(STATUS "libcapstone = ${capstone.${ARCH1}}")
     target_link_libraries(demo1 PRIVATE
             "-static-libgcc"
             "-static-libstdc++"
