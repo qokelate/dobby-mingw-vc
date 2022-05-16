@@ -11,7 +11,7 @@ PUBLIC MemoryOperationError CodePatch(void *address, uint8_t *buffer, uint32_t b
     SIZE_T PatchSize = buffer_size;
     SIZE_T PatchAddress = (SIZE_T)address;
     DWORD lpflOldProtect=0;
-    DWORD wsz=0;
+    SIZE_T wsz=0;
     auto hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, GetCurrentProcessId());
     VirtualProtectEx(hProcess,(LPVOID)PatchAddress,PatchSize,PAGE_EXECUTE_READWRITE,&lpflOldProtect);
     BOOL RET=WriteProcessMemory(hProcess,(LPVOID)PatchAddress, PatchValue , PatchSize, &wsz);
