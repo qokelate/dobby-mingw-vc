@@ -33,5 +33,5 @@ PUBLIC int DobbyInstrument(void *address, DBICallTy handler) {
   Interceptor::SharedInstance()->AddHookEntry(entry);
   route->Commit();
 
-  return RS_SUCCESS;
+  return entry->id;
 }
